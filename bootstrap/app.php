@@ -1,0 +1,36 @@
+<?php
+
+use App\Http\Middleware\EnsureAreaOperasional;
+use App\Http\Middleware\EnsureRole;
+use App\Http\Middleware\EnsureUserIsActive;
+use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Exceptions;
+use Illuminate\Foundation\Configuration\Middleware;
+
+return Application::configure(basePath: dirname(__DIR__))
+    ->withRouting(
+        web: __DIR__.'/../routes/web.php',
+        commands: __DIR__.'/../routes/console.php',
+        health: '/up',
+    )
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'aktif' => EnsureUserIsActive::class,
+            'peran' => EnsureRole::class,
+            'pos.operasional' => EnsureAreaOperasional::class,
+        ]);
+
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(function ($request) {
+            $user = $request->user();
+
+            if ($user && $user->isAdmin()) {
+                return route('admin.beranda');
+            }
+
+            return route('petugas.beranda');
+        });
+    })
+    ->withExceptions(function (Exceptions $exceptions): void {
+        //
+    })->create();
