@@ -122,13 +122,6 @@
                 </div>
 
                 <div class="flex shrink-0 items-center gap-2">
-                    @if (! $isAdmin)
-                        <a href="{{ route('petugas.pindai') }}"
-                           class="inline-flex items-center gap-1.5 rounded-xl bg-red-700 px-3 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-red-800 sm:hidden">
-                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5Z" /></svg>
-                            <span>Scan</span>
-                        </a>
-                    @endif
                     <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">
                         <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
                         {{ $user->labelPeran() }}
