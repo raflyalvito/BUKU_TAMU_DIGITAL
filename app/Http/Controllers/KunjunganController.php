@@ -47,20 +47,13 @@ class KunjunganController extends Controller
 
     public function index(Request $request): View
     {
-        $periode = $request->input('periode', 'hari_ini');
         $status = $request->input('status', '');
         $area = $request->input('area_tujuan', '');
         $kataKunci = trim((string) $request->input('q', ''));
-        $tanggal = $request->input('tanggal', '');
 
         $query = Kunjungan::with(['tamu', 'verifikasiTerakhir.pos'])
+            ->whereDate('tanggal_kunjungan', today()->toDateString())
             ->orderByDesc('waktu_dibuat');
-
-        if ($periode === 'hari_ini') {
-            $query->whereDate('tanggal_kunjungan', today()->toDateString());
-        } elseif ($periode === 'tanggal' && $tanggal !== '') {
-            $query->whereDate('tanggal_kunjungan', $tanggal);
-        }
 
         if ($status !== '') {
             $query->where('status', $status);
@@ -87,11 +80,9 @@ class KunjunganController extends Controller
         return view('petugas.tamu', [
             'kunjunganList' => $query->paginate(12)->withQueryString(),
             'filters' => [
-                'periode' => $periode,
                 'status' => $status,
                 'area_tujuan' => $area,
                 'q' => $kataKunci,
-                'tanggal' => $tanggal,
             ],
         ]);
     }

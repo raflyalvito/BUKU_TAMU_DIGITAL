@@ -26,7 +26,9 @@ class PemindaianController extends Controller
             'kode_qr.required' => 'Kode QR wajib diisi atau dipindai.',
         ]);
 
-        $kode = trim($validated['kode_qr']);
+        // Token QR selalu dibangkitkan dalam huruf besar. Normalisasi input agar
+        // pencarian manual tetap berhasil saat petugas mengetik huruf kecil.
+        $kode = strtoupper(trim($validated['kode_qr']));
 
         $kunjungan = Kunjungan::with([
             'tamu',
@@ -96,6 +98,7 @@ class PemindaianController extends Controller
             'bisa_checkout_operasional' => false,
             'bisa_checkout_final' => false,
             'bisa_alihkan_operasional' => false,
+            'verifikasi_url' => route('petugas.kunjungan.verifikasi', $kunjungan),
             'checkout_operasional_url' => route('petugas.kunjungan.checkout_operasional', $kunjungan),
             'checkout_final_url' => route('petugas.kunjungan.checkout', $kunjungan),
             'alihkan_operasional_url' => route('petugas.kunjungan.alihkan_operasional', $kunjungan),

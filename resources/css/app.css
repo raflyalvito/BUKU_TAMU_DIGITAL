@@ -12,11 +12,196 @@
 @layer base {
     html {
         -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
     }
 
     body {
-        @apply bg-slate-50 text-slate-900 antialiased;
+        @apply text-slate-900 antialiased;
+        overflow-x: clip;
+        background-color: #f7f7f5;
+        background-image: radial-gradient(circle at 6% 0%, rgb(255 237 213 / .62), transparent 26rem),
+            radial-gradient(circle at 100% 8%, rgb(254 242 242 / .72), transparent 28rem);
     }
+
+    button, a, input, select, textarea {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button, [type='button'], [type='submit'], [type='reset'] {
+        cursor: pointer;
+    }
+
+    input, select, textarea {
+        transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+    }
+
+    input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, a:focus-visible {
+        outline: 2px solid rgb(180 35 24 / .65);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .glass-panel {
+        background: linear-gradient(135deg, rgb(255 255 255 / .88), rgb(255 255 255 / .68));
+        border: 1px solid rgb(255 255 255 / .78);
+        box-shadow: 0 20px 48px -30px rgb(15 23 42 / .35), inset 0 1px 0 rgb(255 255 255 / .72);
+        backdrop-filter: blur(16px) saturate(135%);
+        -webkit-backdrop-filter: blur(16px) saturate(135%);
+    }
+
+    .glass-dark {
+        background: linear-gradient(135deg, rgb(15 23 42 / .94), rgb(69 10 10 / .82));
+        border: 1px solid rgb(255 255 255 / .13);
+        box-shadow: 0 20px 48px -30px rgb(15 23 42 / .55), inset 0 1px 0 rgb(255 255 255 / .12);
+        backdrop-filter: blur(18px) saturate(130%);
+        -webkit-backdrop-filter: blur(18px) saturate(130%);
+    }
+
+    .public-header {
+        @apply border-0 bg-slate-950/95 shadow-lg shadow-slate-950/10;
+        background-image: radial-gradient(circle at 12% 0%, rgb(245 158 11 / .26), transparent 21rem), linear-gradient(110deg, rgb(31 41 55), rgb(69 10 10));
+    }
+
+    .app-sidebar {
+        @apply border-0 bg-slate-950 text-slate-200;
+        background-image: radial-gradient(circle at 0% 0%, rgb(245 158 11 / .2), transparent 20rem), linear-gradient(180deg, rgb(31 41 55), rgb(69 10 10));
+    }
+
+    .app-sidebar .text-slate-900 { color: #f8fafc !important; }
+    .app-sidebar .text-slate-600 { color: #cbd5e1 !important; }
+    .app-sidebar .text-slate-500, .app-sidebar .text-slate-400 { color: #94a3b8 !important; }
+    .app-sidebar .border-slate-100, .app-sidebar .border-slate-200 { border-color: rgb(148 163 184 / .16) !important; }
+    .app-sidebar .bg-white, .app-sidebar .bg-slate-50 { background-color: rgb(255 255 255 / .07) !important; }
+    .app-sidebar .hover\:bg-slate-50:hover { background-color: rgb(255 255 255 / .1) !important; }
+    .app-sidebar .bg-teal-50 { background-color: rgb(245 158 11 / .15) !important; }
+
+    .page-enter > .rounded-2xl,
+    .page-enter > form.rounded-2xl,
+    .page-enter > .grid > .rounded-2xl {
+        box-shadow: 0 14px 34px -26px rgb(15 23 42 / .32);
+    }
+
+    .page-enter .rounded-2xl {
+        border-color: rgb(226 232 240 / .9);
+        box-shadow: 0 10px 28px -24px rgb(15 23 42 / .38);
+    }
+
+    .page-enter > .rounded-2xl.bg-white,
+    .page-enter > form.bg-white {
+        background-color: rgb(255 255 255 / .82);
+        backdrop-filter: blur(12px) saturate(125%);
+        -webkit-backdrop-filter: blur(12px) saturate(125%);
+    }
+
+    .page-enter :is(input[type='text'], input[type='tel'], input[type='date'], input[type='password'], select, textarea) {
+        border-color: rgb(203 213 225);
+        background-color: rgb(255 255 255 / .92);
+        box-shadow: 0 1px 2px rgb(15 23 42 / .03);
+    }
+
+    .page-enter :is(input[type='text'], input[type='tel'], input[type='date'], input[type='password'], select, textarea):focus {
+        border-color: #b42318 !important;
+        box-shadow: 0 0 0 4px rgb(180 35 24 / .1) !important;
+    }
+
+    .page-enter .divide-y > :is(a, div) {
+        transition: background-color .16s ease, padding-left .16s ease;
+    }
+
+    .page-enter .divide-y > a:hover {
+        padding-left: 1.45rem;
+    }
+
+    .page-enter table thead {
+        background: linear-gradient(90deg, rgb(248 250 252), rgb(255 247 237 / .85));
+    }
+
+    .page-enter table tbody tr {
+        transition: background-color .16s ease, transform .16s ease;
+    }
+
+    .page-enter table tbody tr:hover {
+        background-color: rgb(255 247 237 / .55) !important;
+    }
+
+    .pb-safe {
+        padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+
+    .app-surface {
+        @apply border border-white/70 bg-white/85 shadow-sm shadow-slate-900/[.04] backdrop-blur-sm;
+    }
+
+    .app-card {
+        @apply rounded-2xl border border-white/70 bg-white/85 shadow-sm shadow-slate-900/[.04] backdrop-blur-sm;
+    }
+
+    .app-button {
+        @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 active:scale-[.98] disabled:pointer-events-none disabled:opacity-60;
+    }
+
+    .app-input {
+        @apply block w-full rounded-xl border border-slate-300 bg-white/90 px-3.5 py-2.5 text-sm text-slate-900 shadow-sm shadow-slate-900/[.02] placeholder:text-slate-400 focus:border-red-700 focus:ring-4 focus:ring-red-700/10 focus:outline-none;
+    }
+
+    .modal-panel {
+        animation: modal-in .2s cubic-bezier(.16, 1, .3, 1) both;
+    }
+
+    .page-enter {
+        animation: page-in .32s cubic-bezier(.16, 1, .3, 1) both;
+    }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    .glass-panel, .glass-dark { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
+    .glass-dark { background: #0f172a; }
+}
+
+/* PetroChina-inspired warm industrial palette.
+   Red is reserved for primary actions; orange/yellow carry energy accents. */
+.bg-teal-50 { background-color: #fff7ed !important; }
+.bg-teal-100 { background-color: #ffedd5 !important; }
+.bg-teal-200 { background-color: #fed7aa !important; }
+.bg-teal-300 { background-color: #fdba74 !important; }
+.bg-teal-400 { background-color: #f59e0b !important; }
+.bg-teal-500 { background-color: #ea580c !important; }
+.bg-teal-600, .bg-teal-700 { background-color: #b42318 !important; }
+.bg-teal-800, .bg-teal-900, .bg-teal-950 { background-color: #7f1d1d !important; }
+.text-teal-50, .text-teal-100 { color: #fff7ed !important; }
+.text-teal-200, .text-teal-300 { color: #fed7aa !important; }
+.text-teal-400 { color: #fbbf24 !important; }
+.text-teal-500, .text-teal-600, .text-teal-700 { color: #b42318 !important; }
+.text-teal-800, .text-teal-900, .text-teal-950 { color: #7f1d1d !important; }
+.border-teal-100 { border-color: #ffedd5 !important; }
+.border-teal-200 { border-color: #fed7aa !important; }
+.border-teal-300 { border-color: #fdba74 !important; }
+.border-teal-400, .border-teal-500, .border-teal-600, .border-teal-700 { border-color: #b42318 !important; }
+.hover\:bg-teal-50:hover { background-color: #fff7ed !important; }
+.hover\:bg-teal-100:hover { background-color: #ffedd5 !important; }
+.hover\:bg-teal-200:hover { background-color: #fed7aa !important; }
+.hover\:bg-teal-300:hover { background-color: #fdba74 !important; }
+.hover\:bg-teal-700:hover, .hover\:bg-teal-800:hover { background-color: #7f1d1d !important; }
+.hover\:text-teal-700:hover, .hover\:text-teal-800:hover { color: #7f1d1d !important; }
+.focus\:border-teal-600:focus { border-color: #b42318 !important; }
+.focus\:ring-teal-600\/20:focus, .focus\:ring-teal-600\/30:focus { --tw-ring-color: rgb(180 35 24 / .22) !important; }
+.ring-teal-600 { --tw-ring-color: #b42318 !important; }
+.app-sidebar .bg-teal-50 { background-color: rgb(245 158 11 / .15) !important; }
+.app-sidebar .text-teal-700, .app-sidebar .text-teal-800 { color: #fcd34d !important; }
+
+@keyframes modal-in {
+    from { opacity: 0; transform: translateY(.75rem) scale(.975); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes page-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 
 /* Custom print rules for Visitor Pass / QR Card */

@@ -1,27 +1,37 @@
 <x-layouts.publik title="Kartu QR Tamu · {{ $kunjungan->kode_qr }}">
     <div class="mx-auto max-w-lg">
         {{-- Digital Visitor Card --}}
-        <div class="print-card overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div class="print-card overflow-hidden rounded-3xl border border-white/80 bg-white shadow-xl shadow-slate-950/[.12]">
             {{-- Card Header --}}
-            <div class="border-b border-slate-100 bg-slate-900 px-6 py-5 text-white">
-                <div class="flex items-center justify-between gap-3">
-                    <div>
-                        <div class="text-[11px] font-semibold uppercase tracking-widest text-teal-300">Visitor Pass · PCJL Site BGP</div>
-                        <h1 class="mt-1 text-lg font-bold">{{ $kunjungan->tamu->nama }}</h1>
-                        <p class="text-xs text-slate-300">{{ $kunjungan->tamu->instansi }}</p>
+            <div class="relative overflow-hidden border-b border-white/10 bg-slate-950 px-5 py-5 text-white sm:px-6 sm:py-6">
+                <div class="absolute -right-8 -top-12 h-36 w-36 rounded-full bg-amber-400/20 blur-3xl"></div>
+                <div class="relative flex flex-wrap items-start justify-between gap-2.5 sm:flex-nowrap sm:items-center sm:gap-3">
+                    <div class="min-w-0 flex-1">
+                        <div class="text-[11px] font-semibold uppercase tracking-widest text-amber-300">Visitor Pass · PCJL Site BGP</div>
+                        <h1 class="mt-1 break-words text-base font-bold tracking-wide sm:text-lg">{{ \Illuminate\Support\Str::upper($kunjungan->tamu->nama) }}</h1>
+                        <p class="break-words text-xs font-semibold tracking-wider text-slate-300">{{ \Illuminate\Support\Str::upper($kunjungan->tamu->instansi) }}</p>
                     </div>
-                    <x-status-badge :status="$kunjungan->status" :kedaluwarsa="$kunjungan->isKedaluwarsa()" />
+                    <x-status-badge :status="$kunjungan->status" :kedaluwarsa="$kunjungan->isKedaluwarsa()" class="shrink-0" />
                 </div>
             </div>
 
             {{-- QR Code Box --}}
-            <div class="flex flex-col items-center border-b border-dashed border-slate-200 bg-white px-6 py-7">
-                <div id="qr-svg-container" class="rounded-2xl border border-slate-200 bg-white p-4 shadow-2xs">
+            <div class="relative flex flex-col items-center border-b border-dashed border-slate-200 bg-white px-5 py-6 sm:px-6 sm:py-7">
+                <span aria-hidden="true" class="no-print absolute -bottom-3 -left-3 h-6 w-6 rounded-full border border-slate-200/70 bg-[#f7f7f5]"></span>
+                <span aria-hidden="true" class="no-print absolute -bottom-3 -right-3 h-6 w-6 rounded-full border border-slate-200/70 bg-[#f7f7f5]"></span>
+                <div id="qr-svg-container" class="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-2xs sm:p-4">
                     {!! $qrSvg !!}
                 </div>
                 <div class="mt-4 text-center">
                     <div class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Kode Kunjungan</div>
-                    <div class="mt-0.5 font-mono text-base font-bold tracking-wider text-slate-900">{{ $kunjungan->kode_qr }}</div>
+                    <div class="mt-1 flex items-center justify-center gap-2">
+                        <span class="font-mono text-base font-bold tracking-wider text-slate-900">{{ $kunjungan->kode_qr }}</span>
+                        <button type="button" id="btn-copy-qr"
+                                class="no-print inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-100 active:scale-95">
+                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 17.25v3.375c0 .621-.504 1.125-1.125 1.125h-9.75a1.125 1.125 0 0 1-1.125-1.125V7.875c0-.621.504-1.125 1.125-1.125H6.75a9.06 9.06 0 0 1 1.5.124m7.5 10.376h3.375c.621 0 1.125-.504 1.125-1.125V11.25c0-4.46-3.243-8.161-7.5-8.876a9.06 9.06 0 0 0-1.5-.124H9.375c-.621 0-1.125.504-1.125 1.125v3.5m7.5 10.375H9.375a1.125 1.125 0 0 1-1.125-1.125v-9.25m12 6.625v-1.875a3.375 3.375 0 0 0-3.375-3.375h-1.5a1.125 1.125 0 0 1-1.125-1.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H9.75" /></svg>
+                            <span id="copy-qr-label">Salin</span>
+                        </button>
+                    </div>
                 </div>
                 <p class="mt-2 max-w-xs text-center text-xs text-slate-500">
                     Berlaku pada tanggal <strong class="text-slate-700">{{ $kunjungan->tanggal_kunjungan->translatedFormat('d F Y') }}</strong>
@@ -29,29 +39,29 @@
             </div>
 
             {{-- Visit Info --}}
-            <div class="space-y-3 px-6 py-5 text-sm">
+            <div class="space-y-3 px-5 py-5 text-sm sm:px-6">
                 <div class="flex items-center justify-between gap-4">
-                    <span class="text-slate-500">Area Tujuan</span>
+                    <span class="shrink-0 text-slate-500">Area Tujuan</span>
                     <x-area-badge :area="$kunjungan->area_tujuan" />
                 </div>
                 <div class="flex items-start justify-between gap-4">
-                    <span class="text-slate-500">Pihak Dituju</span>
-                    <span class="text-right font-medium text-slate-900">{{ $kunjungan->pihak_dituju }}</span>
+                    <span class="shrink-0 text-slate-500">Pihak Dituju</span>
+                    <span class="min-w-0 break-words text-right font-bold tracking-wide text-slate-900">{{ \Illuminate\Support\Str::upper($kunjungan->pihak_dituju) }}</span>
                 </div>
                 <div class="flex items-start justify-between gap-4">
-                    <span class="text-slate-500">Tujuan</span>
-                    <span class="max-w-[65%] text-right text-slate-700">{{ $kunjungan->tujuan }}</span>
+                    <span class="shrink-0 text-slate-500">Tujuan</span>
+                    <span class="min-w-0 max-w-[65%] break-words text-right font-medium tracking-wide text-slate-700">{{ \Illuminate\Support\Str::upper($kunjungan->tujuan) }}</span>
                 </div>
                 <div class="flex items-center justify-between gap-4">
-                    <span class="text-slate-500">Waktu Daftar</span>
-                    <span class="text-slate-700">{{ $kunjungan->waktu_dibuat?->format('d/m/Y H:i') }} WIB</span>
+                    <span class="shrink-0 text-slate-500">Waktu Daftar</span>
+                    <span class="text-right text-slate-700">{{ $kunjungan->waktu_dibuat?->format('d/m/Y H:i') }} WIB</span>
                 </div>
             </div>
 
             {{-- Guidance Banner --}}
-            <div class="border-t border-slate-100 bg-slate-50 px-6 py-4">
+            <div class="border-t border-slate-100 px-5 py-4 sm:px-6 {{ $kunjungan->memerlukanVerifikasiOperasional() ? 'bg-amber-50/70' : 'bg-emerald-50/70' }}">
                 @if ($kunjungan->memerlukanVerifikasiOperasional())
-                    <div class="flex items-start gap-2.5 text-xs text-amber-800">
+                    <div class="flex items-start gap-2.5 text-xs leading-relaxed text-amber-900">
                         <svg class="mt-0.5 h-4 w-4 shrink-0 text-amber-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
                         </svg>
@@ -60,8 +70,8 @@
                         </span>
                     </div>
                 @else
-                    <div class="flex items-start gap-2.5 text-xs text-teal-800">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-teal-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <div class="flex items-start gap-2.5 text-xs leading-relaxed text-emerald-900">
+                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
                         <span>
@@ -99,6 +109,18 @@
     </div>
 
     <script>
+        document.getElementById('btn-copy-qr')?.addEventListener('click', async function () {
+            const label = document.getElementById('copy-qr-label');
+            const code = @json($kunjungan->kode_qr);
+            try {
+                await navigator.clipboard.writeText(code);
+                if (label) {
+                    label.textContent = 'Tersalin!';
+                    setTimeout(() => { label.textContent = 'Salin'; }, 1600);
+                }
+            } catch (_) {}
+        });
+
         document.getElementById('btn-download-qr')?.addEventListener('click', function () {
             const svgEl = document.querySelector('#qr-svg-container svg');
             if (!svgEl) return;

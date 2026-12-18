@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Kunjungan;
 use App\Models\Pos;
 use App\Models\User;
+use App\Support\LaporanExcel;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class LaporanController extends Controller
 {
@@ -93,7 +94,7 @@ class LaporanController extends Controller
         ]);
     }
 
-    public function exportCsv(Request $request): StreamedResponse
+    public function exportCsv(Request $request): BinaryFileResponse
     {
         $filters = $this->extractFilters($request);
         $rows = $this->buildLaporanQuery($filters)
@@ -101,40 +102,13 @@ class LaporanController extends Controller
             ->orderByDesc('waktu_dibuat')
             ->get();
 
-        $namaFile = 'laporan-buku-tamu-'.$filters['tanggal_dari'].'-sd-'.$filters['tanggal_sampai'].'.csv';
+        $data = $rows->map(function (Kunjungan $item): array {
+            $verif = $item->verifikasiTerakhir;
 
-        return response()->streamDownload(function () use ($rows) {
-            $handle = fopen('php://output', 'w');
-            fwrite($handle, "\xEF\xBB\xBF");
-
-            fputcsv($handle, [
-                'Kode QR',
-                'Tanggal Kunjungan',
-                'Waktu Daftar',
-                'Nama Tamu',
-                'Instansi / Perusahaan',
-                'Nomor Identitas',
-                'Nomor HP',
-                'Area Tujuan',
-                'Area Awal (Jika Dialihkan)',
-                'Pihak yang Dituju',
-                'Tujuan Kunjungan',
-                'Status',
-                'Pos Verifikasi',
-                'Petugas Verifikasi',
-                'Waktu Verifikasi',
-                'Catatan Verifikasi',
-                'Waktu Keluar Area Operasional',
-                'Waktu Check-out Final',
-            ]);
-
-            foreach ($rows as $item) {
-                $verif = $item->verifikasiTerakhir;
-
-                fputcsv($handle, [
+            return [
                     $item->kode_qr,
-                    $item->tanggal_kunjungan->format('Y-m-d'),
-                    $item->waktu_dibuat?->format('Y-m-d H:i:s'),
+                    $item->tanggal_kunjungan->format('d/m/Y'),
+                    $item->waktu_dibuat?->format('d/m/Y H:i:s'),
                     $item->tamu?->nama ?? '-',
                     $item->tamu?->instansi ?? '-',
                     $item->tamu?->nomor_identitas ?? '-',
@@ -146,17 +120,19 @@ class LaporanController extends Controller
                     $item->status,
                     $verif?->pos?->nama_pos ?? '-',
                     $verif?->user?->nama ?? '-',
-                    $verif?->waktu?->format('Y-m-d H:i:s') ?? '-',
+                    $verif?->waktu?->format('d/m/Y H:i:s') ?? '-',
                     $verif?->catatan ?? '-',
-                    $item->waktu_keluar_operasional?->format('Y-m-d H:i:s') ?? '-',
-                    $item->waktu_selesai?->format('Y-m-d H:i:s') ?? '-',
-                ]);
-            }
+                    $item->waktu_keluar_operasional?->format('d/m/Y H:i:s') ?? '-',
+                    $item->waktu_selesai?->format('d/m/Y H:i:s') ?? '-',
+            ];
+        })->all();
 
-            fclose($handle);
-        }, $namaFile, [
-            'Content-Type' => 'text/csv; charset=UTF-8',
-        ]);
+        $path = LaporanExcel::buat($data, $filters['tanggal_dari'], $filters['tanggal_sampai']);
+        $namaFile = 'laporan-buku-tamu-'.$filters['tanggal_dari'].'-sd-'.$filters['tanggal_sampai'].'.xlsx';
+
+        return response()->download($path, $namaFile, [
+            'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        ])->deleteFileAfterSend(true);
     }
 
     private function extractFilters(Request $request): array

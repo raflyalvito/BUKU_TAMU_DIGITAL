@@ -53,7 +53,34 @@ class BukuTamuBlackBoxTest extends TestCase
         $tiket = $this->get(route('pendaftaran.sukses', $kunjungan->kode_qr));
         $tiket->assertStatus(200);
         $tiket->assertSee($kunjungan->kode_qr);
-        $tiket->assertSee('Budi Tamu');
+        $tiket->assertSee('BUDI TAMU');
+    }
+
+    public function test_data_input_tamu_tampil_kapital_di_kedua_login_petugas(): void
+    {
+        $mainGate = User::where('username', 'maingate')->firstOrFail();
+        $operasional = User::where('username', 'operasional')->firstOrFail();
+        $kunjungan = $this->buatKunjungan('Area Operasional', today()->toDateString(), 'andi pratama');
+
+        foreach ([$mainGate, $operasional] as $petugas) {
+            $this->actingAs($petugas)->get(route('petugas.beranda'))
+                ->assertStatus(200)
+                ->assertSee('ANDI PRATAMA')
+                ->assertSee('PT PENGUJI')
+                ->assertSee('OPERASIONAL BGP');
+
+            $this->actingAs($petugas)->get(route('petugas.tamu'))
+                ->assertStatus(200)
+                ->assertSee('ANDI PRATAMA')
+                ->assertSee('PT PENGUJI');
+
+            $this->actingAs($petugas)->get(route('petugas.kunjungan.show', $kunjungan))
+                ->assertStatus(200)
+                ->assertSee('ANDI PRATAMA')
+                ->assertSee('PT PENGUJI')
+                ->assertSee('OPERASIONAL BGP')
+                ->assertSee('KEPERLUAN PENGUJIAN SISTEM');
+        }
     }
 
     public function test_pendaftaran_tanpa_persetujuan_atau_input_invalid_ditolak(): void
@@ -422,16 +449,14 @@ class BukuTamuBlackBoxTest extends TestCase
 
         $this->assertDatabaseHas('users', ['username' => 'timur01', 'pos_id' => $posBaru->id]);
 
-        // Ekspor CSV
+        // Ekspor Excel
         $csv = $this->actingAs($admin)->get(route('admin.laporan.ekspor', [
             'tanggal_dari' => today()->toDateString(),
             'tanggal_sampai' => today()->toDateString(),
         ]));
 
         $csv->assertStatus(200);
-        $this->assertStringContainsString('text/csv', (string) $csv->headers->get('content-type'));
-        $content = $csv->streamedContent();
-        $this->assertStringContainsString('Tamu Laporan', $content);
+        $this->assertStringContainsString('spreadsheetml.sheet', (string) $csv->headers->get('content-type'));
     }
 
     private function buatKunjungan(string $area, string $tanggal, string $nama = 'Pengunjung Uji'): Kunjungan

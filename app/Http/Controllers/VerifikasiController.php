@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kunjungan;
 use App\Models\Verifikasi;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -11,7 +12,7 @@ use Illuminate\Validation\Rule;
 
 class VerifikasiController extends Controller
 {
-    public function store(Request $request, Kunjungan $kunjungan): RedirectResponse
+    public function store(Request $request, Kunjungan $kunjungan): JsonResponse|RedirectResponse
     {
         $validated = $request->validate([
             'keputusan' => ['required', Rule::in([
@@ -29,7 +30,11 @@ class VerifikasiController extends Controller
         $user = $request->user();
 
         if (! $user->pos_id) {
-            return back()->with('error', 'Akun petugas tidak terikat pada pos manapun.');
+            $pesan = 'Akun petugas tidak terikat pada pos manapun.';
+
+            return $request->expectsJson()
+                ? response()->json(['ok' => false, 'pesan' => $pesan], 422)
+                : back()->with('error', $pesan);
         }
 
         $hasil = DB::transaction(function () use ($kunjungan, $validated, $user) {
@@ -75,7 +80,18 @@ class VerifikasiController extends Controller
         });
 
         if (! $hasil['ok']) {
-            return back()->with('error', $hasil['pesan']);
+            return $request->expectsJson()
+                ? response()->json(['ok' => false, 'pesan' => $hasil['pesan']], 422)
+                : back()->with('error', $hasil['pesan']);
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'ok' => true,
+                'keputusan' => $hasil['keputusan'],
+                'pesan' => "Verifikasi berhasil disimpan dengan keputusan: {$hasil['keputusan']}.",
+                'detail_url' => route('petugas.kunjungan.show', $kunjungan),
+            ]);
         }
 
         return redirect()
