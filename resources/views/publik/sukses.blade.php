@@ -6,10 +6,13 @@
             <div class="relative overflow-hidden border-b border-white/10 bg-slate-950 px-5 py-5 text-white sm:px-6 sm:py-6">
                 <div class="absolute -right-8 -top-12 h-36 w-36 rounded-full bg-amber-400/20 blur-3xl"></div>
                 <div class="relative flex flex-wrap items-start justify-between gap-2.5 sm:flex-nowrap sm:items-center sm:gap-3">
-                    <div class="min-w-0 flex-1">
-                        <div class="text-[11px] font-semibold uppercase tracking-widest text-amber-300">Visitor Pass · PCJL Site BGP</div>
-                        <h1 class="mt-1 break-words text-base font-bold tracking-wide sm:text-lg">{{ \Illuminate\Support\Str::upper($kunjungan->tamu->nama) }}</h1>
-                        <p class="break-words text-xs font-semibold tracking-wider text-slate-300">{{ \Illuminate\Support\Str::upper($kunjungan->tamu->instansi) }}</p>
+                    <div class="flex min-w-0 flex-1 items-start gap-3 sm:items-center">
+                        <x-brand-logo size="sm" class="mt-0.5 sm:mt-0 sm:h-10 sm:w-10" />
+                        <div class="min-w-0 flex-1">
+                            <div class="text-[11px] font-semibold uppercase tracking-widest text-amber-300">Visitor Pass · PetroChina Site BGP</div>
+                            <h1 class="mt-0.5 break-words text-base font-bold tracking-wide sm:text-lg">{{ \Illuminate\Support\Str::upper($kunjungan->tamu->nama) }}</h1>
+                            <p class="break-words text-xs font-semibold tracking-wider text-slate-300">{{ \Illuminate\Support\Str::upper($kunjungan->tamu->instansi) }}</p>
+                        </div>
                     </div>
                     <x-status-badge :status="$kunjungan->status" :kedaluwarsa="$kunjungan->isKedaluwarsa()" class="shrink-0" />
                 </div>
@@ -130,27 +133,44 @@
             const svgBlob = new Blob([svgString], { type: 'image/svg+xml;charset=utf-8' });
             const url = URL.createObjectURL(svgBlob);
 
-            const img = new Image();
-            img.onload = function () {
+            const drawAndSave = (qrImg, logoImg) => {
                 const padding = 32;
-                const labelHeight = 48;
+                const headerHeight = logoImg ? 52 : 0;
+                const labelHeight = 50;
                 const canvas = document.createElement('canvas');
-                canvas.width = img.width + padding * 2;
-                canvas.height = img.height + padding * 2 + labelHeight;
+                canvas.width = qrImg.width + padding * 2;
+                canvas.height = qrImg.height + padding * 2 + headerHeight + labelHeight;
 
                 const ctx = canvas.getContext('2d');
                 ctx.fillStyle = '#ffffff';
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
-                ctx.drawImage(img, padding, padding);
+
+                if (logoImg) {
+                    const logoSize = 30;
+                    const labelText = 'PetroChina · Site BGP';
+                    ctx.font = 'bold 13px sans-serif';
+                    const textWidth = ctx.measureText(labelText).width;
+                    const totalWidth = logoSize + 8 + textWidth;
+                    const startX = (canvas.width - totalWidth) / 2;
+                    ctx.drawImage(logoImg, startX, 20, logoSize, logoSize);
+                    ctx.fillStyle = '#0f172a';
+                    ctx.textAlign = 'left';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(labelText, startX + logoSize + 8, 20 + logoSize / 2);
+                    ctx.textBaseline = 'alphabetic';
+                }
+
+                const qrTop = padding + headerHeight;
+                ctx.drawImage(qrImg, padding, qrTop);
 
                 ctx.fillStyle = '#0f172a';
                 ctx.font = 'bold 16px monospace';
                 ctx.textAlign = 'center';
-                ctx.fillText(@json($kunjungan->kode_qr), canvas.width / 2, img.height + padding + 26);
+                ctx.fillText(@json($kunjungan->kode_qr), canvas.width / 2, qrImg.height + qrTop + 26);
 
                 ctx.fillStyle = '#64748b';
                 ctx.font = '12px sans-serif';
-                ctx.fillText('PCJL Site BGP · ' + @json($kunjungan->tanggal_kunjungan->format('d/m/Y')), canvas.width / 2, img.height + padding + 46);
+                ctx.fillText('PCJL Site BGP · ' + @json($kunjungan->tanggal_kunjungan->format('d/m/Y')), canvas.width / 2, qrImg.height + qrTop + 46);
 
                 URL.revokeObjectURL(url);
 
@@ -158,6 +178,14 @@
                 link.download = 'QR-Tamu-' + @json($kunjungan->kode_qr) + '.png';
                 link.href = canvas.toDataURL('image/png');
                 link.click();
+            };
+
+            const img = new Image();
+            img.onload = function () {
+                const logo = new Image();
+                logo.onload = () => drawAndSave(img, logo);
+                logo.onerror = () => drawAndSave(img, null);
+                logo.src = @json(asset('images/logo-petrochina.png'));
             };
             img.src = url;
         });

@@ -459,6 +459,44 @@ class BukuTamuBlackBoxTest extends TestCase
         $this->assertStringContainsString('spreadsheetml.sheet', (string) $csv->headers->get('content-type'));
     }
 
+    public function test_maingate_menolak_checkout_sebelum_tanggal_kunjungan_dan_mengizinkan_tanggal_lewat(): void
+    {
+        $mainGate = User::where('username', 'maingate')->firstOrFail();
+
+        $masaDepan = $this->buatKunjungan('Office', today()->addDays(2)->toDateString(), 'Tamu Lusa');
+        $this->assertFalse($masaDepan->bisaCheckOut());
+
+        $this->actingAs($mainGate)
+            ->postJson(route('petugas.pindai.cari'), ['kode_qr' => $masaDepan->kode_qr])
+            ->assertOk()
+            ->assertJsonPath('kondisi', 'belum_berlaku')
+            ->assertJsonPath('actions.bisa_checkout_final', false)
+            ->assertJsonPath('kunjungan.is_belum_berlaku', true);
+
+        $this->actingAs($mainGate)
+            ->postJson(route('petugas.kunjungan.checkout', $masaDepan))
+            ->assertStatus(422)
+            ->assertJsonPath('ok', false);
+
+        $this->assertSame(Kunjungan::STATUS_TERDAFTAR, $masaDepan->fresh()->status);
+
+        $masaLalu = $this->buatKunjungan('Office', today()->subDay()->toDateString(), 'Tamu Kemarin');
+        $this->assertTrue($masaLalu->bisaCheckOut());
+
+        $this->actingAs($mainGate)
+            ->postJson(route('petugas.pindai.cari'), ['kode_qr' => $masaLalu->kode_qr])
+            ->assertOk()
+            ->assertJsonPath('kondisi', 'siap_checkout_final')
+            ->assertJsonPath('actions.bisa_checkout_final', true)
+            ->assertJsonPath('kunjungan.is_kedaluwarsa', true);
+
+        $this->actingAs($mainGate)
+            ->postJson(route('petugas.kunjungan.checkout', $masaLalu))
+            ->assertOk()
+            ->assertJsonPath('ok', true)
+            ->assertJsonPath('status', Kunjungan::STATUS_SELESAI);
+    }
+
     private function buatKunjungan(string $area, string $tanggal, string $nama = 'Pengunjung Uji'): Kunjungan
     {
         $tamu = Tamu::create([

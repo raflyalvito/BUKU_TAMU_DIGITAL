@@ -204,6 +204,14 @@ class KunjunganController extends Controller
             abort(403, 'Check-out final (Selesai) hanya dilakukan oleh Petugas Pos Main Gate.');
         }
 
+        if ($kunjungan->isBelumBerlaku()) {
+            $pesan = "Check-out belum dapat dilakukan karena tanggal kunjungan belum tiba ({$kunjungan->tanggal_kunjungan->format('d/m/Y')}).";
+
+            return $request->expectsJson()
+                ? response()->json(['ok' => false, 'pesan' => $pesan], 422)
+                : back()->with('error', $pesan);
+        }
+
         if (! $kunjungan->bisaCheckOut()) {
             $pesan = 'Kunjungan ini tidak dapat ditandai selesai karena berstatus '.$kunjungan->status.'.';
 

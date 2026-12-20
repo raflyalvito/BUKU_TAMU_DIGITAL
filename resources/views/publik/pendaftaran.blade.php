@@ -1,18 +1,21 @@
 <x-layouts.publik title="Pendaftaran Tamu · PCJL Site BGP">
     <div class="mx-auto max-w-3xl">
         {{-- Hero Header --}}
-        <div class="relative mb-5 overflow-hidden rounded-3xl bg-slate-950 px-4 py-6 shadow-xl shadow-slate-950/15 sm:mb-8 sm:px-10 sm:py-10">
+        <div class="relative mb-4 overflow-hidden rounded-3xl bg-slate-950 px-4 py-6 shadow-xl shadow-slate-950/15 sm:mb-6 sm:px-10 sm:py-10">
             <div class="absolute -left-12 -top-16 h-44 w-44 rounded-full bg-amber-400/20 blur-3xl"></div>
             <div class="absolute -bottom-16 -right-8 h-44 w-44 rounded-full bg-red-500/15 blur-3xl"></div>
-            <span class="relative inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold text-amber-200 sm:text-xs">
-                <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-                Pos Main Gate · Registrasi Mandiri
-            </span>
-            <h1 class="relative mt-3 max-w-xl text-xl font-bold tracking-tight text-white sm:text-3xl">
+            <div class="relative">
+                <p class="text-[10.5px] font-bold uppercase leading-snug tracking-[.1em] text-amber-300 sm:text-xs sm:tracking-[.14em]">PetroChina International Jabung Ltd · Site BGP</p>
+                <span class="mt-2 inline-flex items-center gap-1.5 rounded-full border border-amber-300/30 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold text-amber-100 sm:text-xs">
+                    <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-400"></span>
+                    Pos Main Gate · Registrasi Mandiri
+                </span>
+            </div>
+            <h1 class="relative mt-4 max-w-xl text-xl font-bold tracking-tight text-white sm:text-3xl">
                 Formulir Pendaftaran Tamu
             </h1>
             <p class="relative mt-1.5 max-w-xl text-xs leading-relaxed text-slate-300 sm:mt-2 sm:text-base">
-                Isi data kunjungan satu kali untuk mendapatkan QR Code akses selama berada di area PCJL Site BGP.
+                Isi data kunjungan satu kali untuk mendapatkan QR Code akses selama berada di area PCJL Site BGP. Siapkan identitas asli (KTP/SIM) saat pemeriksaan di pos.
             </p>
             <div class="relative mt-4 grid grid-cols-3 gap-2 border-t border-white/10 pt-3.5 text-[11px] text-slate-300 sm:max-w-md sm:text-xs">
                 <div class="flex items-center gap-1.5">
@@ -29,6 +32,46 @@
                 </div>
             </div>
         </div>
+
+        {{-- Collapsible Short Info --}}
+        <details class="group mb-5 overflow-hidden rounded-2xl border border-orange-200/70 bg-white/85 shadow-sm backdrop-blur-sm sm:mb-6">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-orange-50/50 [&::-webkit-details-marker]:hidden">
+                <span class="flex min-w-0 items-center gap-2.5">
+                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-red-700">
+                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                        </svg>
+                    </span>
+                    <span class="truncate text-xs font-bold text-slate-800 sm:text-sm">Informasi Singkat Kunjungan · Site BGP</span>
+                </span>
+                <svg class="h-4 w-4 shrink-0 text-slate-400 transition duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+            </summary>
+            <div class="border-t border-slate-100 bg-stone-50/70 px-4 py-3.5 text-xs leading-relaxed text-slate-600 sm:px-5 sm:text-sm">
+                <p>
+                    Sistem ini digunakan untuk pencatatan kunjungan resmi di lingkungan <strong class="font-semibold text-slate-800">PetroChina International Jabung Ltd — Site BGP</strong> guna mendukung ketertiban akses dan keselamatan kerja.
+                </p>
+                <ul class="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-700"></span>
+                        <span>Bawa kartu identitas asli (KTP/SIM/Paspor) yang sesuai data pendaftaran.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-red-700"></span>
+                        <span>Tujuan <strong>Area Operasional</strong> wajib diverifikasi di Pos Area Operasional.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span>
+                        <span>Tunjukkan kembali QR Code di <strong>Main Gate</strong> saat selesai berkunjung.</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500"></span>
+                        <span>QR Code hanya berisi token acak dan tidak menyimpan data pribadi Anda.</span>
+                    </li>
+                </ul>
+            </div>
+        </details>
 
         {{-- Form Card --}}
         <form id="form-pendaftaran" action="{{ route('pendaftaran.store') }}" method="POST"

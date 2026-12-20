@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Akses Dibatasi · Buku Tamu Digital PCJL</title>
+    <title>Akses Dibatasi · Buku Tamu Digital PetroChina</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-petrochina.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -19,6 +20,10 @@
                 </svg>
             </div>
             <p class="relative mt-3 text-xs font-bold uppercase tracking-[.16em] text-amber-300">Error 403 · Akses Ditolak</p>
+            <div class="relative mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-medium text-slate-200">
+                <x-brand-logo size="xs" />
+                <span>PetroChina · Site BGP</span>
+            </div>
         </div>
 
         <div class="p-6 sm:p-8">

@@ -73,6 +73,7 @@
     .app-sidebar .text-slate-500, .app-sidebar .text-slate-400 { color: #94a3b8 !important; }
     .app-sidebar .border-slate-100, .app-sidebar .border-slate-200 { border-color: rgb(148 163 184 / .16) !important; }
     .app-sidebar .bg-white, .app-sidebar .bg-slate-50 { background-color: rgb(255 255 255 / .07) !important; }
+    .app-sidebar .brand-logo-badge, .brand-logo-badge { background-color: #ffffff !important; }
     .app-sidebar .hover\:bg-slate-50:hover { background-color: rgb(255 255 255 / .1) !important; }
     .app-sidebar .bg-teal-50 { background-color: rgb(245 158 11 / .15) !important; }
 

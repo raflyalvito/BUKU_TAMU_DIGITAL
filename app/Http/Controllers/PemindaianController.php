@@ -72,6 +72,8 @@ class PemindaianController extends Controller
                     'tujuan' => $kunjungan->tujuan,
                     'pihak_dituju' => $kunjungan->pihak_dituju,
                     'tanggal_kunjungan' => $kunjungan->tanggal_kunjungan->translatedFormat('d M Y'),
+                    'is_kedaluwarsa' => $kunjungan->isKedaluwarsa(),
+                    'is_belum_berlaku' => $kunjungan->isBelumBerlaku(),
                     'sudah_keluar_operasional' => $kunjungan->sudahKeluarOperasional(),
                     'waktu_keluar_operasional' => $kunjungan->waktu_keluar_operasional?->format('d/m/Y H:i'),
                     'waktu_selesai' => $kunjungan->waktu_selesai?->format('d/m/Y H:i'),
@@ -122,20 +124,31 @@ class PemindaianController extends Controller
                 ];
             }
 
+            if ($kunjungan->isBelumBerlaku()) {
+                return [
+                    'kondisi' => 'belum_berlaku',
+                    'pesan' => "QR Code belum berlaku dan belum dapat di-check-out. Jadwal kunjungan tercatat untuk tanggal {$kunjungan->tanggal_kunjungan->format('d/m/Y')}.",
+                    'actions' => $actions,
+                ];
+            }
+
             $actions['bisa_checkout_final'] = $kunjungan->bisaCheckOut();
+            $catatanLewat = $kunjungan->isKedaluwarsa()
+                ? " Catatan: Jadwal kunjungan tercatat pada {$kunjungan->tanggal_kunjungan->format('d/m/Y')} (sudah lewat). Check-out final tetap dapat dilakukan jika tamu baru meninggalkan area."
+                : '';
 
             if ($kunjungan->memerlukanVerifikasiOperasional() && $kunjungan->status === Kunjungan::STATUS_DISETUJUI) {
                 if ($kunjungan->sudahKeluarOperasional()) {
                     return [
                         'kondisi' => 'siap_checkout_final',
-                        'pesan' => "Tamu sudah keluar dari Area Operasional pada {$kunjungan->waktu_keluar_operasional->format('H:i')} WIB. Siap dilakukan Check-out Final (Selesai) di Main Gate.",
+                        'pesan' => "Tamu sudah keluar dari Area Operasional pada {$kunjungan->waktu_keluar_operasional->format('H:i')} WIB. Siap dilakukan Check-out Final (Selesai) di Main Gate.".$catatanLewat,
                         'actions' => $actions,
                     ];
                 }
 
                 return [
                     'kondisi' => 'siap_checkout_final_belum_ops',
-                    'pesan' => 'Perhatian: Tamu belum tercatat keluar di Pos Area Operasional. Anda tetap dapat melakukan Check-out Final (Selesai) apabila tamu langsung keluar melalui Main Gate.',
+                    'pesan' => 'Perhatian: Tamu belum tercatat keluar di Pos Area Operasional. Anda tetap dapat melakukan Check-out Final (Selesai) apabila tamu langsung keluar melalui Main Gate.'.$catatanLewat,
                     'actions' => $actions,
                 ];
             }
@@ -143,14 +156,14 @@ class PemindaianController extends Controller
             if ($kunjungan->memerlukanVerifikasiOperasional() && $kunjungan->status === Kunjungan::STATUS_TERDAFTAR) {
                 return [
                     'kondisi' => 'siap_checkout_final',
-                    'pesan' => 'Tamu tujuan Area Operasional ini masih berstatus Terdaftar (belum diverifikasi Pos Operasional). Lakukan Check-out Final hanya jika tamu batal masuk dan meninggalkan site.',
+                    'pesan' => 'Tamu tujuan Area Operasional ini masih berstatus Terdaftar (belum diverifikasi Pos Operasional). Lakukan Check-out Final hanya jika tamu batal masuk dan meninggalkan site.'.$catatanLewat,
                     'actions' => $actions,
                 ];
             }
 
             return [
                 'kondisi' => 'siap_checkout_final',
-                'pesan' => "Tamu tujuan {$kunjungan->area_tujuan} siap dilakukan Check-out Final (Selesai) di Main Gate.",
+                'pesan' => "Tamu tujuan {$kunjungan->area_tujuan} siap dilakukan Check-out Final (Selesai) di Main Gate.".$catatanLewat,
                 'actions' => $actions,
             ];
         }

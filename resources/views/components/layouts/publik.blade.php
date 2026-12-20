@@ -1,10 +1,15 @@
+@props([
+    'title' => 'Buku Tamu Digital · PetroChina Site BGP',
+    'showHeader' => true,
+])
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Buku Tamu Digital · PCJL Site BGP' }}</title>
+    <title>{{ $title }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-petrochina.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,18 +17,14 @@
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-teal-100 selection:text-teal-950">
     {{-- Header Publik --}}
+    @if ($showHeader)
     <header class="public-header no-print sticky top-0 z-30 backdrop-blur-md">
         <div class="mx-auto flex max-w-4xl items-center justify-between gap-2 px-3.5 py-3 sm:px-6 sm:py-3.5">
             <a href="{{ route('pendaftaran.create') }}" class="flex min-w-0 items-center gap-2.5 sm:gap-3 group">
-                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-400 text-slate-950 shadow-lg shadow-teal-950/20 transition group-hover:scale-105 sm:h-10 sm:w-10">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75ZM6.75 16.5h.75v.75h-.75v-.75ZM16.5 6.75h.75v.75h-.75v-.75ZM13.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75Z" />
-                    </svg>
-                </div>
+                <x-brand-logo size="md" class="transition group-hover:scale-105" />
                 <div class="min-w-0">
                     <div class="truncate text-sm font-bold tracking-tight text-white sm:text-base">Buku Tamu Digital</div>
-                    <div class="truncate text-[11px] text-slate-300 sm:text-xs">PCJL · Site BGP</div>
+                    <div class="truncate text-[11px] text-slate-300 sm:text-xs">PetroChina · Site BGP</div>
                 </div>
             </a>
 
@@ -49,10 +50,11 @@
             </div>
         </div>
     </header>
+    @endif
 
     {{-- Main Content --}}
-    <main class="flex-1">
-        <div class="mx-auto max-w-4xl px-3.5 py-4 sm:px-6 sm:py-9">
+    <main class="flex-1 {{ $showHeader ? '' : 'flex items-center' }}">
+        <div class="mx-auto w-full max-w-4xl px-3.5 py-4 sm:px-6 sm:py-9">
             <x-flash />
             <div class="page-enter">{{ $slot }}</div>
         </div>
@@ -60,8 +62,11 @@
 
     {{-- Footer --}}
     <footer class="no-print border-t border-slate-200/70 bg-white py-5 text-center text-xs text-slate-500">
-        <div class="mx-auto max-w-4xl px-4">
-            Sistem Informasi Buku Tamu Digital Terintegrasi Berbasis QR Code · PCJL Site BGP
+        <div class="mx-auto flex max-w-4xl flex-col items-center gap-1 px-4">
+            <div class="font-semibold text-slate-700">PetroChina International Jabung Ltd · Site BGP</div>
+            <p class="text-[11px] text-slate-500">
+                Sistem Informasi Buku Tamu Digital Terintegrasi Berbasis QR Code · Siapkan identitas asli dan patuhi standar keselamatan area.
+            </p>
         </div>
     </footer>
 </body>

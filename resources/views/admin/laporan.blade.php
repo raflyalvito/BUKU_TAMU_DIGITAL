@@ -1,5 +1,19 @@
 <x-layouts.panel title="Laporan & Rekap Kunjungan">
-    <div class="mb-4 flex flex-col justify-between gap-2 sm:mb-5 sm:flex-row sm:items-end">
+    {{-- Print Letterhead --}}
+    <div class="hidden print:flex items-center gap-4 border-b-2 border-slate-900 pb-4 mb-5">
+        <x-brand-logo size="lg" :badge="false" />
+        <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-red-700">PetroChina International Jabung Ltd · Site BGP</div>
+            <h2 class="text-lg font-bold text-slate-900">Laporan &amp; Rekap Kunjungan Tamu</h2>
+            <p class="text-xs text-slate-600">
+                Periode: {{ \Illuminate\Support\Carbon::parse($filters['tanggal_dari'])->format('d/m/Y') }} s/d {{ \Illuminate\Support\Carbon::parse($filters['tanggal_sampai'])->format('d/m/Y') }}
+                @if ($filters['status']) · Status: {{ $filters['status'] }} @endif
+                @if ($filters['area_tujuan']) · Area: {{ $filters['area_tujuan'] }} @endif
+            </p>
+        </div>
+    </div>
+
+    <div class="no-print mb-4 flex flex-col justify-between gap-2 sm:mb-5 sm:flex-row sm:items-end">
         <div>
             <p class="text-xs font-bold uppercase tracking-[.14em] text-red-700">Pelaporan terpusat</p>
             <p class="mt-1 text-xs text-slate-600 sm:text-sm">Gunakan filter untuk menyusun rekap dan mengunduh data kunjungan.</p>

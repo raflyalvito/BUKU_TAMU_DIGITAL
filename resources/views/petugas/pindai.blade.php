@@ -673,13 +673,21 @@
                     if (actions.bisa_checkout_final) {
                         if (fromCamera) await stopCamera();
                         const belumOps = data.kondisi === 'siap_checkout_final_belum_ops';
-                        const fbType = belumOps ? 'warning' : 'dark';
+                        const isLewat = Boolean(k.is_kedaluwarsa);
+                        const fbType = (belumOps || isLewat) ? 'warning' : 'dark';
                         const compactMessage = 'Tandai tamu telah keluar dari kawasan?';
-                        const calloutConfig = belumOps
-                            ? { type: 'warning', text: 'Tamu belum di-scan keluar di Pos Area Operasional. Waktu keluar operasional akan otomatis disamakan dengan jam check-out Main Gate.' }
+                        const lewatNote = isLewat
+                            ? `Catatan: Jadwal kunjungan (${k.tanggal_kunjungan}) sudah lewat. `
+                            : '';
+                        const baseCallout = belumOps
+                            ? 'Tamu belum di-scan keluar di Pos Area Operasional. Waktu keluar operasional akan otomatis disamakan dengan jam check-out Main Gate.'
                             : (k.area_tujuan === 'Area Operasional'
-                                ? { type: 'info', text: `Tamu sudah keluar Area Operasional (${k.waktu_keluar_operasional || '-'}). Konfirmasi untuk menyelesaikan kunjungan.` }
-                                : { type: 'info', text: 'Status kunjungan akan diperbarui menjadi Selesai.' });
+                                ? `Tamu sudah keluar Area Operasional (${k.waktu_keluar_operasional || '-'}). Konfirmasi untuk menyelesaikan kunjungan.`
+                                : 'Status kunjungan akan diperbarui menjadi Selesai.');
+                        const calloutConfig = {
+                            type: (belumOps || isLewat) ? 'warning' : 'info',
+                            text: lewatNote + baseCallout,
+                        };
 
                         const openFinalCheckoutModal = () => openScanModal({
                             tone: fbType,

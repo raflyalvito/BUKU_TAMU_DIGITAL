@@ -239,11 +239,16 @@
             @if ($user->isPetugasMainGate() && $kunjungan->bisaCheckOut())
                 <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs">
                     <h3 class="text-sm font-bold text-slate-900">Check-out Final (Main Gate)</h3>
+                    @if ($kunjungan->isKedaluwarsa())
+                        <div class="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
+                            Catatan: Jadwal kunjungan tercatat pada <strong>{{ $kunjungan->tanggal_kunjungan->translatedFormat('d F Y') }}</strong> (sudah lewat). Check-out final tetap dapat dilakukan jika tamu baru meninggalkan area.
+                        </div>
+                    @endif
                     @if ($kunjungan->memerlukanVerifikasiOperasional() && $kunjungan->status === 'Disetujui' && ! $kunjungan->sudahKeluarOperasional())
                         <div class="mt-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
                             Perhatian: Tamu belum tercatat keluar dari Pos Area Operasional, namun tetap dapat diselesaikan jika tamu langsung keluar.
                         </div>
-                    @else
+                    @elseif (! $kunjungan->isKedaluwarsa())
                         <p class="mt-1 text-xs text-slate-500">
                             Tandai tamu keluar dari kawasan PCJL Site BGP agar status berubah menjadi <strong>Selesai</strong>.
                         </p>
@@ -258,13 +263,20 @@
                                 data-modal-eyebrow="Check-out Final · Pos Main Gate"
                                 data-modal-title="Selesaikan Kunjungan Tamu"
                                 data-modal-message="{{ $belumOpsDetail ? 'Tamu belum di-scan keluar di Pos Area Operasional. Waktu keluar operasional akan otomatis disamakan dengan jam check-out Main Gate.' : 'Tamu akan ditandai telah meninggalkan kawasan PCJL Site BGP dan status kunjungan diperbarui menjadi Selesai.' }}"
-                                data-modal-callout-type="{{ $belumOpsDetail ? 'warning' : 'info' }}"
+                                data-modal-callout-type="{{ $belumOpsDetail || $kunjungan->isKedaluwarsa() ? 'warning' : 'info' }}"
                                 data-modal-confirm="Selesaikan Check-out"
                                 data-modal-tone="dark"
                                 class="inline-flex min-h-[42px] w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800">
                             Check-out Final (Selesai)
                         </button>
                     </form>
+                </div>
+            @elseif ($user->isPetugasMainGate() && $kunjungan->isBelumBerlaku() && in_array($kunjungan->status, ['Terdaftar', 'Disetujui'], true))
+                <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-5 shadow-2xs">
+                    <h3 class="text-sm font-bold text-slate-900">Check-out Final Belum Tersedia</h3>
+                    <p class="mt-1 text-xs leading-relaxed text-amber-900">
+                        Jadwal kunjungan tercatat untuk tanggal <strong>{{ $kunjungan->tanggal_kunjungan->translatedFormat('d F Y') }}</strong>. Check-out hanya dapat dilakukan mulai tanggal kunjungan tiba.
+                    </p>
                 </div>
             @endif
         </div>

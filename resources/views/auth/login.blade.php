@@ -1,20 +1,18 @@
-<x-layouts.publik title="Masuk Portal Petugas · PCJL Site BGP">
+<x-layouts.publik title="Masuk Portal Petugas · PetroChina Site BGP" :show-header="false">
     <div class="mx-auto max-w-5xl py-1 sm:py-6">
         <div class="glass-panel overflow-hidden rounded-3xl lg:grid lg:grid-cols-5">
             <section class="glass-dark relative overflow-hidden px-5 py-6 text-white sm:px-7 sm:py-8 lg:col-span-2 lg:flex lg:min-h-[600px] lg:flex-col lg:justify-between lg:p-9">
                 <div class="absolute -left-20 -top-16 h-56 w-56 rounded-full bg-amber-400/20 blur-3xl"></div>
                 <div class="absolute -bottom-24 -right-16 h-64 w-64 rounded-full bg-red-600/25 blur-3xl"></div>
-                <div class="relative flex items-center gap-3.5 lg:block">
-                    <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-400 text-slate-950 shadow-lg shadow-black/25 lg:h-12 lg:w-12">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.75 4.5 7.5v5.25c0 4.142 3.12 7.937 7.5 8.925 4.38-.988 7.5-4.783 7.5-8.925V7.5L12 3.75Z" /><path stroke-linecap="round" stroke-linejoin="round" d="m9.75 12 1.5 1.5 3-3" /></svg>
-                    </div>
-                    <div class="min-w-0 lg:mt-7">
-                        <p class="text-[11px] font-bold uppercase tracking-[.18em] text-amber-300 sm:text-xs">PCJL · Site BGP</p>
+                <div class="relative flex flex-nowrap items-center gap-3.5 lg:block">
+                    <x-brand-logo size="lg" class="lg:h-14 lg:w-14" />
+                    <div class="min-w-0 flex-1 lg:mt-6">
+                        <p class="text-[11px] font-bold uppercase tracking-[.16em] text-amber-300 sm:text-xs">PetroChina · Site BGP</p>
                         <h1 class="mt-0.5 text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:mt-3 lg:text-3xl">Portal akses <br class="hidden lg:inline">operasional.</h1>
                     </div>
                 </div>
                 <p class="relative mt-3 hidden max-w-sm text-sm leading-relaxed text-slate-300 sm:block lg:mt-4">
-                    Masuk untuk memverifikasi kunjungan, mencatat pergerakan tamu, dan mengelola operasi buku tamu digital.
+                    PetroChina International Jabung Ltd — Site BGP. Masuk untuk memverifikasi kunjungan, mencatat pergerakan tamu, dan mengelola operasi buku tamu digital.
                 </p>
                 <div class="relative mt-5 hidden border-t border-white/10 pt-5 lg:mt-auto lg:block">
                     <div class="flex items-center gap-2 text-xs font-medium text-slate-300">
@@ -26,6 +24,7 @@
                         <span class="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5">Area Operasional</span>
                         <span class="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5">Administrator</span>
                     </div>
+                    <p class="mt-3 text-[11px] text-slate-400">Kendala akses akun? Hubungi Administrator Site BGP.</p>
                 </div>
             </section>
 

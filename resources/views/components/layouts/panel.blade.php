@@ -12,7 +12,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title }} · Buku Tamu Digital PCJL</title>
+    <title>{{ $title }} · Buku Tamu Digital PetroChina</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo-petrochina.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -23,15 +24,10 @@
         {{-- Desktop Sidebar --}}
         <aside class="app-sidebar no-print hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 backdrop-blur-xl">
             <div class="flex h-16 items-center gap-3 border-b border-slate-100 px-5">
-                <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-teal-400 text-slate-950 shadow-lg shadow-teal-950/30">
-                    <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 13.5h.75v.75h-.75v-.75ZM16.5 16.5h.75v.75h-.75v-.75ZM19.5 13.5h.75v.75h-.75v-.75ZM13.5 19.5h.75v.75h-.75v-.75ZM19.5 19.5h.75v.75h-.75v-.75Z" />
-                    </svg>
-                </div>
+                <x-brand-logo size="sm" class="h-9 w-9" />
                 <div class="min-w-0">
                     <div class="truncate text-sm font-bold text-slate-900">Buku Tamu QR</div>
-                    <div class="truncate text-[11px] font-medium text-slate-500">PCJL · Site BGP</div>
+                    <div class="truncate text-[11px] font-medium text-slate-500">PetroChina · Site BGP</div>
                 </div>
             </div>
 
@@ -135,14 +131,10 @@
                 <div class="app-sidebar fixed inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col shadow-2xl">
                     <div class="flex h-16 items-center justify-between border-b border-slate-100 px-5">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-teal-400 text-slate-950 shadow-md">
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 3.75 9.375v-4.5ZM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 0 1-1.125-1.125v-4.5ZM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0 1 13.5 9.375v-4.5Z" />
-                                </svg>
-                            </div>
+                            <x-brand-logo size="sm" />
                             <div class="min-w-0">
                                 <div class="truncate text-sm font-bold text-slate-900">Buku Tamu QR</div>
-                                <div class="truncate text-[11px] text-slate-500">PCJL · Site BGP</div>
+                                <div class="truncate text-[11px] text-slate-500">PetroChina · Site BGP</div>
                             </div>
                         </div>
                         <button type="button" id="mobile-drawer-close" class="rounded-xl p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white" aria-label="Tutup menu">

@@ -149,7 +149,7 @@ class Kunjungan extends Model
         return in_array($this->status, [
             self::STATUS_TERDAFTAR,
             self::STATUS_DISETUJUI,
-        ], true);
+        ], true) && ! $this->isBelumBerlaku();
     }
 
     public function bisaDialihkanKeOperasional(): bool
