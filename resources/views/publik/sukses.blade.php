@@ -174,10 +174,24 @@
 
                 URL.revokeObjectURL(url);
 
-                const link = document.createElement('a');
-                link.download = 'QR-Tamu-' + @json($kunjungan->kode_qr) + '.png';
-                link.href = canvas.toDataURL('image/png');
-                link.click();
+                canvas.toBlob((pngBlob) => {
+                    if (!pngBlob) return;
+
+                    const downloadUrl = URL.createObjectURL(pngBlob);
+                    const link = document.createElement('a');
+                    link.download = 'QR-Tamu-' + @json($kunjungan->kode_qr) + '.png';
+                    link.href = downloadUrl;
+                    link.style.display = 'none';
+
+                    // Some browsers ignore a programmatic click on a link that
+                    // is not attached to the document. Attach it briefly so the
+                    // generated PNG is saved consistently on desktop and mobile.
+                    document.body.appendChild(link);
+                    link.click();
+                    link.remove();
+
+                    window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
+                }, 'image/png');
             };
 
             const img = new Image();
