@@ -110,8 +110,8 @@
                                     <div>{{ $item->waktu_dibuat?->format('H:i') }} WIB</div>
                                 </td>
                                 <td class="px-5 py-3.5">
-                                    <div class="font-semibold text-slate-900">{{ \Illuminate\Support\Str::upper($item->tamu->nama) }}</div>
-                                    <div class="text-xs text-slate-500">{{ \Illuminate\Support\Str::upper($item->tamu->instansi) }}</div>
+                                    <div class="font-semibold text-slate-900">{{ \Illuminate\Support\Str::upper($item->tamu?->nama ?? 'DATA TAMU TIDAK TERSEDIA') }}</div>
+                                    <div class="text-xs text-slate-500">{{ \Illuminate\Support\Str::upper($item->tamu?->instansi ?? '-') }}</div>
                                 </td>
                                 <td class="px-5 py-3.5 whitespace-nowrap">
                                     <x-area-badge :area="$item->area_tujuan" />
@@ -145,8 +145,8 @@
                     <a href="{{ route('petugas.kunjungan.show', $item) }}" class="block p-4 transition active:bg-slate-50">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <div class="break-words text-sm font-bold text-slate-900">{{ \Illuminate\Support\Str::upper($item->tamu->nama) }}</div>
-                                <div class="mt-0.5 break-words text-xs text-slate-500">{{ \Illuminate\Support\Str::upper($item->tamu->instansi) }}</div>
+                                <div class="break-words text-sm font-bold text-slate-900">{{ \Illuminate\Support\Str::upper($item->tamu?->nama ?? 'DATA TAMU TIDAK TERSEDIA') }}</div>
+                                <div class="mt-0.5 break-words text-xs text-slate-500">{{ \Illuminate\Support\Str::upper($item->tamu?->instansi ?? '-') }}</div>
                             </div>
                             <x-status-badge :status="$item->status" :kedaluwarsa="$item->isKedaluwarsa()" class="shrink-0" />
                         </div>

@@ -6,6 +6,7 @@ use App\Models\Kunjungan;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
@@ -89,11 +90,28 @@ class KunjunganController extends Controller
 
     public function riwayat(Request $request): View
     {
-        $kataKunci = trim((string) $request->input('q', ''));
-        $status = $request->input('status', '');
-        $area = $request->input('area_tujuan', '');
-        $tanggalDari = $request->input('tanggal_dari', '');
-        $tanggalSampai = $request->input('tanggal_sampai', '');
+        $filtersTervalidasi = $request->validate([
+            'q' => ['nullable', 'string', 'max:120'],
+            'tanggal_dari' => ['nullable', 'date_format:Y-m-d'],
+            'tanggal_sampai' => ['nullable', 'date_format:Y-m-d', 'after_or_equal:tanggal_dari'],
+            'status' => ['nullable', Rule::in([
+                Kunjungan::STATUS_TERDAFTAR,
+                Kunjungan::STATUS_DISETUJUI,
+                Kunjungan::STATUS_DITOLAK,
+                Kunjungan::STATUS_SELESAI,
+            ])],
+            'area_tujuan' => ['nullable', Rule::in([
+                Kunjungan::AREA_OFFICE,
+                Kunjungan::AREA_CAMP,
+                Kunjungan::AREA_OPERASIONAL,
+            ])],
+        ]);
+
+        $kataKunci = trim((string) ($filtersTervalidasi['q'] ?? ''));
+        $status = (string) ($filtersTervalidasi['status'] ?? '');
+        $area = (string) ($filtersTervalidasi['area_tujuan'] ?? '');
+        $tanggalDari = (string) ($filtersTervalidasi['tanggal_dari'] ?? '');
+        $tanggalSampai = (string) ($filtersTervalidasi['tanggal_sampai'] ?? '');
 
         $query = Kunjungan::with(['tamu', 'verifikasi.pos', 'verifikasi.user'])
             ->orderByDesc('tanggal_kunjungan')

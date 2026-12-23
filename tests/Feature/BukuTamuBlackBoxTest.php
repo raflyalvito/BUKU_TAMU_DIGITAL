@@ -306,6 +306,23 @@ class BukuTamuBlackBoxTest extends TestCase
         $this->actingAs($admin)->get('/admin/log-aktivitas')->assertStatus(404);
     }
 
+    public function test_petugas_dapat_memfilter_riwayat_kunjungan_tanpa_server_error(): void
+    {
+        $petugas = User::where('username', 'operasional')->firstOrFail();
+        $kunjungan = $this->buatKunjungan('Area Operasional', today()->subDay()->toDateString(), 'Tamu Riwayat');
+
+        $this->actingAs($petugas)
+            ->get(route('petugas.riwayat', [
+                'q' => $kunjungan->kode_qr,
+                'tanggal_dari' => today()->subDays(2)->toDateString(),
+                'tanggal_sampai' => today()->toDateString(),
+                'status' => Kunjungan::STATUS_TERDAFTAR,
+                'area_tujuan' => Kunjungan::AREA_OPERASIONAL,
+            ]))
+            ->assertOk()
+            ->assertSee('TAMU RIWAYAT');
+    }
+
     public function test_checkout_tamu_mengubah_status_menjadi_selesai(): void
     {
         $mainGate = User::where('username', 'maingate')->firstOrFail();
