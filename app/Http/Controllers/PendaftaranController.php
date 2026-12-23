@@ -20,6 +20,24 @@ class PendaftaranController extends Controller
         ]);
     }
 
+    /**
+     * Menampilkan QR statis yang mengarahkan tamu langsung ke formulir.
+     * Halaman ini dipakai admin untuk dicetak dan ditempatkan di area penerimaan.
+     */
+    public function qrPendaftaran(): View
+    {
+        $urlPendaftaran = route('pendaftaran.create');
+
+        return view('admin.qr-pendaftaran', [
+            'urlPendaftaran' => $urlPendaftaran,
+            'qrSvg' => QrCode::format('svg')
+                ->size(360)
+                ->margin(1)
+                ->errorCorrection('M')
+                ->generate($urlPendaftaran),
+        ]);
+    }
+
     public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([

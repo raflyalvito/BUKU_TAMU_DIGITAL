@@ -75,6 +75,8 @@ Route::prefix('admin')
     ->group(function () {
         Route::get('/beranda', [LaporanController::class, 'beranda'])->name('beranda');
 
+        Route::get('/qr-pendaftaran', [PendaftaranController::class, 'qrPendaftaran'])->name('qr-pendaftaran');
+
         Route::get('/pengguna', [PenggunaController::class, 'index'])->name('pengguna.index');
         Route::post('/pengguna', [PenggunaController::class, 'store'])->name('pengguna.store');
         Route::put('/pengguna/{user}', [PenggunaController::class, 'update'])->name('pengguna.update');
